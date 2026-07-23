@@ -83,41 +83,6 @@ const TABS: Record<AppMode, { id: ViewMode; label: string; icon: typeof Palette 
   ],
 };
 
-const LogoIcon = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40" className={className} style={{ minWidth: size, minHeight: size }}>
-    {/* Crosshair guide lines */}
-    <line x1="20" y1="0" x2="20" y2="40" stroke="#1A1A1A" strokeWidth="0.4" opacity="0.2" />
-    <line x1="0" y1="20" x2="40" y2="20" stroke="#1A1A1A" strokeWidth="0.4" opacity="0.2" />
-
-    {/* Outer orbit ring */}
-    <circle cx="20" cy="20" r="18.5" fill="none" stroke="#1A1A1A" strokeWidth="0.6" opacity="0.3" />
-
-    {/* Inner orbit ring */}
-    <circle cx="20" cy="20" r="12" fill="none" stroke="#1A1A1A" strokeWidth="0.5" opacity="0.3" />
-
-    {/* Bullseye — thick black ring */}
-    <circle cx="20" cy="20" r="9" fill="#1A1A1A" />
-
-    {/* Tick-mark ring inside bullseye */}
-    <circle cx="20" cy="20" r="7.5" fill="none" stroke="#F5F1E8" strokeWidth="0.9" strokeDasharray="0.9 1.7" opacity="0.85" />
-
-    {/* Inner cream circle */}
-    <circle cx="20" cy="20" r="6.5" fill="#F5F1E8" />
-
-    {/* Right half of inner circle — cobalt dial */}
-    <path d="M20 13.5 A6.5 6.5 0 0 1 20 26.5 Z" fill="#2855A8" />
-
-    {/* Orbiting dots — outer ring */}
-    <circle cx="20" cy="1.5" r="2.2" fill="#1A1A1A" />
-    <circle cx="36" cy="10" r="1.4" fill="#8B8478" />
-
-    {/* Orbiting dots — inner ring */}
-    <circle cx="9" cy="13" r="1.8" fill="#C8402A" />
-    <circle cx="8" cy="26" r="1.6" fill="#B8860B" />
-    <circle cx="25" cy="31" r="1.8" fill="#2855A8" />
-  </svg>
-);
-
 export default function App() {
   const [baseColor, setBaseColor] = useState('#4f46e5');
   const [rule, setRule] = useState<ColorTheoryRule>('design-system');
@@ -273,14 +238,9 @@ export default function App() {
       <div className="grain-overlay fixed inset-0 pointer-events-none z-[9998]" aria-hidden="true" />
       {/* Header */}
       <header className={`border-b border-zinc-800 ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-10`}>
-        <div className="flex items-center gap-3 sm:gap-4">
-          <LogoIcon size={42} className="shrink-0" />
-          <div>
-            <h1 className="text-3xl font-bold tracking-tighter uppercase leading-none font-display">
-              ISHI Q
-            </h1>
-            <p className={`text-[10px] ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'} font-black uppercase tracking-[0.2em]`}>Color tool · Accessible by design</p>
-          </div>
+        <div className="flex flex-col items-start gap-1.5">
+          <img src="/logotype.png" alt="ISHI Q" className="h-9 sm:h-11 w-auto self-start shrink-0" />
+          <p className={`text-[10px] ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'} font-black uppercase tracking-[0.2em]`}>Color tool · Accessible by design</p>
         </div>
         
         <div className="flex items-center gap-2 sm:gap-4">

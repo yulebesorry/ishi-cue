@@ -25,19 +25,9 @@ header {
 }
 
 .logo-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--ink);
-  position: relative;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
-}
-.logo-mark::after {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, var(--cream) 50%, var(--cobalt) 50%);
 }
 
 h1 {
