@@ -27,7 +27,8 @@ import {
   ChevronDown,
   Wand2,
   ShieldCheck,
-  LayoutGrid
+  LayoutGrid,
+  SlidersHorizontal
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Color from 'color';
@@ -93,6 +94,9 @@ export default function App() {
     try { return (localStorage.getItem('ishi-q.appMode') as AppMode) || 'personal'; } catch { return 'personal'; }
   });
   const [viewMode, setViewMode] = useState<ViewMode>(() => (appMode === 'designer' ? 'palette' : 'lens'));
+  // Vision Mode's Palette tab can open the same base-color / color-theory
+  // controls the designer sidebar has, as a collapsible right-hand panel.
+  const [showVisionControls, setShowVisionControls] = useState(true);
   const switchMode = (mode: AppMode) => {
     setAppMode(mode);
     setViewMode(TABS[mode][0].id);
@@ -232,6 +236,12 @@ export default function App() {
     });
   };
 
+  // The base-color / theory-rule sidebar shows for all Design Mode tabs, and in
+  // Vision Mode only on the Palette tab, where it can be collapsed to give the
+  // swatches full width.
+  const paletteControlsOpen = appMode === 'personal' && viewMode === 'palette' && showVisionControls;
+  const sidebarVisible = appMode === 'designer' || paletteControlsOpen;
+
   return (
     <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-[#1A1612] text-[#F5F1E8] dark' : 'bg-[#EDE8DC] text-[#1A1A1A]'} font-mono selection:bg-stone-200`}>
       {/* Paper grain texture overlay */}
@@ -275,7 +285,7 @@ export default function App() {
         style={assistActive ? { filter: 'url(#icue-assist)' } : undefined}
       >
         {/* Palette Display */}
-        <section className={`${appMode === 'designer' ? 'lg:col-span-8' : 'lg:col-span-12'} flex flex-col gap-6`}>
+        <section className={`${sidebarVisible ? 'lg:col-span-8' : 'lg:col-span-12'} flex flex-col gap-6`}>
           <div className="space-y-3 flex-none">
             {/* Top-level split: designers auditing/building color systems for
                 colorblind & low-vision viewers, vs. colorblind/low-vision
@@ -467,6 +477,42 @@ export default function App() {
                 </div>
                 <div className={`ml-auto text-[10px] font-mono font-bold ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'} shrink-0`}>
                   {baseColor.toUpperCase()}
+                </div>
+              </div>
+            )}
+
+            {/* Vision Mode gets the same base-color / color-theory access as
+                Design Mode, but only on the Palette tab and as a panel it can
+                collapse. This bar shows the current base + rule and toggles it. */}
+            {appMode === 'personal' && viewMode === 'palette' && (
+              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} px-4 py-2.5 rounded-none border border-zinc-800 retro-shadow flex items-center gap-3`}>
+                <div
+                  className="w-4 h-4 rounded-none shrink-0 border border-black/20"
+                  style={{ backgroundColor: baseColor }}
+                />
+                <div className="flex flex-col min-w-0">
+                  <span className={`text-[9px] font-bold uppercase tracking-widest leading-none mb-0.5 ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'}`}>Base &amp; Color Theory</span>
+                  <span className={`text-xs font-black ${isDarkMode ? 'text-zinc-100' : 'text-zinc-900'} uppercase tracking-[0.12em] leading-none truncate`}>
+                    {rule.replace(/-/g, ' ')}
+                  </span>
+                </div>
+                <div className="ml-auto flex items-center gap-3 shrink-0">
+                  <span className={`text-[10px] font-mono font-bold ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'}`}>
+                    {baseColor.toUpperCase()}
+                  </span>
+                  <button
+                    onClick={() => setShowVisionControls(v => !v)}
+                    aria-expanded={showVisionControls}
+                    title="Choose a base color and color-theory rule"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none text-[10px] font-bold uppercase tracking-widest border transition-all ${
+                      showVisionControls
+                        ? 'bg-[#2855A8] text-white border-[#2855A8]'
+                        : (isDarkMode ? 'bg-[#2A241E] text-stone-300 border-zinc-800 hover:bg-[#2855A8] hover:text-white hover:border-[#2855A8]' : 'bg-stone-100 text-[#2C2418] border-zinc-800 hover:bg-[#2855A8] hover:text-white hover:border-[#2855A8]')
+                    }`}
+                  >
+                    <SlidersHorizontal size={11} />
+                    {showVisionControls ? 'Hide controls' : 'Choose colors'}
+                  </button>
                 </div>
               </div>
             )}
@@ -747,10 +793,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* Sidebar Controls — palette-building UI, not relevant to the
-            personal (Vision Lens / Calibrate) tools, so it only shows up
-            alongside the designer tabs. */}
-        {appMode === 'designer' && (
+        {/* Sidebar Controls — the base-color / color-theory palette builder.
+            Always present for Design Mode; in Vision Mode it rides along with
+            the Palette tab only, and can be collapsed via the bar above. */}
+        {sidebarVisible && (
         <aside className="lg:col-span-4 flex flex-col">
           <section className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} p-6 rounded-none border border-zinc-800 retro-shadow space-y-6 h-full flex flex-col relative overflow-hidden`}>
             {/* Bauhaus dot grid decoration */}
