@@ -15,7 +15,7 @@ interface IshiharaDemoProps {
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
 const CVD_VIEWS: { type: ColorBlindType | 'normal'; label: string }[] = [
-  { type: 'normal',       label: 'Normal Vision'  },
+  { type: 'normal',       label: 'Typical Vision' },
   { type: 'protanopia',   label: 'Protanopia'     },
   { type: 'deuteranopia', label: 'Deuteranopia'   },
   { type: 'tritanopia',   label: 'Tritanopia'     },

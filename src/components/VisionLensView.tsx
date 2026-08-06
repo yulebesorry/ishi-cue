@@ -208,8 +208,9 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
 
   return (
     <div className={`flex flex-col gap-6 p-6 rounded-none border border-zinc-800 retro-shadow ${panel} min-h-[600px]`}>
-      {/* Header */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
+      {/* Header — elevated so the Simulate info tooltip floats above the
+          comparison grid / controls that follow it in the layout. */}
+      <div className="relative z-40 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <div className={`w-8 h-8 flex items-center justify-center ${isDarkMode ? 'bg-zinc-800 text-zinc-100' : 'bg-zinc-900 text-white'}`}>
             <Glasses size={15} />
@@ -221,18 +222,39 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
         </div>
         {source && (
           <div className="flex items-center gap-2">
+            {/* Simulate toggle — this is a key part of the tool, so it reads
+                blue (not neutral) whether on or off, and turns solid blue when
+                active to signal it's doing something. */}
             <button
               onClick={() => setSimulateView(v => !v)}
               className={`flex items-center gap-2 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border transition-colors ${
                 simulateView
-                  ? isDarkMode ? 'bg-zinc-100 text-zinc-900 border-zinc-100' : 'bg-zinc-900 text-white border-zinc-900'
-                  : isDarkMode ? 'border-zinc-700 text-zinc-400 hover:border-zinc-400' : 'border-zinc-300 text-zinc-500 hover:border-zinc-700'
+                  ? 'bg-[#2855A8] text-white border-[#2855A8]'
+                  : isDarkMode ? 'border-[#4C7BC4] text-[#9CC0EE] hover:bg-[#22304A]' : 'border-[#2855A8] text-[#2855A8] hover:bg-[#EEF2FF]'
               }`}
-              title="Show both panes through the selected vision profile — proves the correction separates colors that used to collide"
+              title={`Simulate ${CB_LABELS[cvdType]} on both panes — see how someone with it perceives the image, and that the correction still pulls the colors apart`}
             >
               <Eye size={12} />
-              {simulateView ? 'Viewing as ' + CB_LABELS[cvdType] : 'View as ' + CB_LABELS[cvdType]}
+              {simulateView ? 'Simulating ' + CB_LABELS[cvdType] : 'Simulate ' + CB_LABELS[cvdType]}
             </button>
+            {/* What Simulate does, in plain language — hover or focus to read. */}
+            <div className="relative group">
+              <button
+                type="button"
+                aria-label="How the Simulate view works"
+                className={`flex items-center justify-center w-7 h-7 border transition-colors ${isDarkMode ? 'border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-400' : 'border-zinc-300 text-zinc-500 hover:text-black hover:border-zinc-700'}`}
+              >
+                <Info size={13} />
+              </button>
+              <div
+                role="tooltip"
+                className={`pointer-events-none absolute right-0 top-full mt-2 z-30 w-64 p-3 text-[10px] font-medium leading-relaxed normal-case border retro-shadow opacity-0 translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 ${isDarkMode ? 'bg-[#221E18] border-zinc-700 text-stone-300' : 'bg-white border-zinc-300 text-[#2C2418]'}`}
+              >
+                Puts a colorblindness filter over <b>both</b> sides at once, so you see the before and after through that vision.
+                <span className="block mt-1.5"><b>Left</b> — colors blend together. <b>Right</b> — the correction pulls them apart.</span>
+                <span className="block mt-1.5">Turn it off to see the true colors again.</span>
+              </div>
+            </div>
             <button
               onClick={handleDownload}
               className={`flex items-center gap-2 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border border-zinc-800 transition-colors ${
@@ -316,13 +338,17 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
               </div>
               {/* Pane labels */}
               <span className="absolute top-2 left-2 px-2 py-1 text-[9px] font-black uppercase tracking-widest bg-black/70 text-white pointer-events-none">
-                {simulateView ? 'Original · as you see it' : 'Original'}
+                {simulateView ? 'Original · ' + CB_LABELS[cvdType] + ' view' : 'Original'}
               </span>
               <span className="absolute top-2 right-2 px-2 py-1 text-[9px] font-black uppercase tracking-widest bg-[#2855A8] text-white pointer-events-none">
-                {simulateView ? 'Corrected · as you see it' : 'Corrected'}
+                {simulateView ? 'Corrected · ' + CB_LABELS[cvdType] + ' view' : 'Corrected'}
               </span>
             </div>
-            <p className={`text-[10px] font-medium ${muted}`}>Drag the divider to compare. Left is untouched; right is recolored for {CB_LABELS[cvdType].toLowerCase()}.</p>
+            <p className={`text-[10px] font-medium ${muted}`}>
+              {simulateView
+                ? `Both sides are simulated as someone with ${CB_LABELS[cvdType].toLowerCase()} would perceive them — left uncorrected, right recolored. Drag the divider to compare.`
+                : `Drag the divider to compare. Left is untouched; right is recolored for ${CB_LABELS[cvdType].toLowerCase()}.`}
+            </p>
           </div>
         )}
 

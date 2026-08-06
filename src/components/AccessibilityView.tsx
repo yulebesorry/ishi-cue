@@ -339,14 +339,14 @@ export const AccessibilityView: React.FC<AccessibilityViewProps> = ({ palette, i
             className={`w-full h-1.5 rounded-none appearance-none cursor-pointer ${isDarkMode ? 'accent-zinc-100' : 'accent-zinc-900'}`}
           />
           <div className="flex justify-between">
-            <span className={`text-[10px] font-medium uppercase tracking-wider ${muted}`}>Normal vision</span>
+            <span className={`text-[10px] font-medium uppercase tracking-wider ${muted}`}>Typical vision</span>
             <span className={`text-[10px] font-medium uppercase tracking-wider ${muted}`}>Full dichromacy</span>
           </div>
         </div>
 
-        {/* Normal vision reference */}
+        {/* Typical vision reference */}
         <div className={`p-3 border border-zinc-800 ${inner}`}>
-          <div className={`text-[11px] font-bold uppercase tracking-widest mb-3 ${muted}`}>Normal Vision (reference)</div>
+          <div className={`text-[11px] font-bold uppercase tracking-widest mb-3 ${muted}`}>Typical Vision (reference)</div>
           <div className="flex h-12 w-full border border-zinc-800 overflow-hidden">
             {palette.map((c, i) => (
               <div key={i} className="flex-1 h-full relative" style={{ backgroundColor: c.hex }} title={c.name}>
