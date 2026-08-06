@@ -43,6 +43,7 @@ import { ColorWheelView } from './components/ColorWheelView';
 import { AccessibilityView } from './components/AccessibilityView';
 import { ColorSwatch } from './components/ColorSwatch';
 import { ExportModal } from './components/ExportModal';
+import { PrivacyModal } from './components/PrivacyModal';
 import { ImageColorPicker } from './components/ImageColorPicker';
 import { IshiharaDemo } from './components/IshiharaDemo';
 import { VisionLensView } from './components/VisionLensView';
@@ -90,6 +91,7 @@ export default function App() {
   const [palette, setPalette] = useState<PaletteColor[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [appMode, setAppMode] = useState<AppMode>(() => {
     try { return (localStorage.getItem('ishi-q.appMode') as AppMode) || 'personal'; } catch { return 'personal'; }
   });
@@ -898,11 +900,17 @@ export default function App() {
       </main>
 
       {/* Agent Settings Modal */}
-      <ExportModal 
-        isOpen={isExportModalOpen} 
-        onClose={() => setIsExportModalOpen(false)} 
-        palette={palette} 
-        isDarkMode={isDarkMode} 
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        palette={palette}
+        isDarkMode={isDarkMode}
+      />
+
+      <PrivacyModal
+        isOpen={isPrivacyOpen}
+        onClose={() => setIsPrivacyOpen(false)}
+        isDarkMode={isDarkMode}
       />
 
       {/* Footer */}
@@ -912,9 +920,8 @@ export default function App() {
           <span>Colors generated using standard color theory algorithms.</span>
         </div>
         <div className="flex items-center gap-6 text-xs font-bold uppercase tracking-widest">
-          <a href="#" className={`hover:${isDarkMode ? 'text-white' : 'text-zinc-900'} transition-colors`}>Documentation</a>
-          <a href="#" className={`hover:${isDarkMode ? 'text-white' : 'text-zinc-900'} transition-colors`}>API Access</a>
-          <a href="#" className={`hover:${isDarkMode ? 'text-white' : 'text-zinc-900'} transition-colors`}>Privacy</a>
+          <a href="https://github.com/yulebesorry/ishi-cue" target="_blank" rel="noopener noreferrer" className={`hover:${isDarkMode ? 'text-white' : 'text-zinc-900'} transition-colors`}>GitHub</a>
+          <button onClick={() => setIsPrivacyOpen(true)} className={`uppercase tracking-widest hover:${isDarkMode ? 'text-white' : 'text-zinc-900'} transition-colors`}>Privacy</button>
         </div>
       </footer>
     </div>
