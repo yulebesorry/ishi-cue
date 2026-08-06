@@ -93,8 +93,8 @@ https://ishicue.netlify.app/extension-privacy.html
 | Asset | Spec | Status |
 |-------|------|--------|
 | Store icon | 128×128 PNG | ✅ ships in `icons/icon128.png` (auto-read from manifest) |
-| Screenshot(s) | 1280×800 or 640×400 PNG/JPG, 1–5 | ⬜ needed — ask me to generate these |
-| Small promo tile | 440×280 PNG | ⬜ optional (needed only if you want to be featured) |
+| Screenshot(s) | 1280×800 PNG, 1–5 | ✅ three in `store-assets/` — upload in order: hero → controls → privacy |
+| Small promo tile | 440×280 PNG | ✅ `store-assets/promo-tile-440x280.png` (optional — for featuring) |
 | Marquee promo | 1400×560 PNG | ⬜ optional |
 
 ---
