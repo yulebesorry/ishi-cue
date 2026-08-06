@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ISHI Q — Vision Assist",
-  "version": "0.1.0",
-  "description": "Recolors every website for your color vision. Daltonization tuned to your type and severity, from the ISHI Q project.",
+  "name": "ISHI Q — Colorblind Filter & Vision Assist",
+  "version": "1.0.0",
+  "description": "Recolor any website for your color vision. Tuned to your type, severity & strength. 100% on-device — no data collected.",
+  "homepage_url": "https://ishicue.netlify.app",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "icons": {

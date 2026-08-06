@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — ISHI Q Colorblind Filter & Vision Assist</title>
+  <meta name="description" content="Privacy policy for the ISHI Q — Colorblind Filter & Vision Assist browser extension. Everything runs on your device; no data is collected." />
+  <style>
+    :root{
+      --bg:#F5F1E8; --ink:#1A1A1A; --ink-2:#4A3C34; --line:#1A1A1A;
+      --accent:#2855A8; --card:#FFFFFF;
+    }
+    @media (prefers-color-scheme:dark){
+      :root{ --bg:#1A1612; --ink:#F5F1E8; --ink-2:#B8AE9E; --line:#3a332b; --accent:#6b9bd8; --card:#221E18; }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);
+      font-family:"Avenir Next","Avenir",system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.65;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:720px;margin:0 auto;padding:3rem 1.25rem 5rem}
+    header{display:flex;align-items:center;gap:.9rem;border-bottom:2px solid var(--line);padding-bottom:1.2rem;margin-bottom:2rem}
+    .mark{width:46px;height:46px;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+    h1{font-size:1.5rem;margin:0;letter-spacing:-.01em;line-height:1.15}
+    .sub{margin:.2rem 0 0;font-size:.85rem;color:var(--ink-2)}
+    h2{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;margin:2rem 0 .5rem}
+    p{margin:0 0 1rem;color:var(--ink-2)}
+    strong{color:var(--ink)}
+    ul{color:var(--ink-2);padding-left:1.2rem}
+    li{margin:.35rem 0}
+    a{color:var(--accent)}
+    .tldr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+    .tldr strong{display:block;text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;margin-bottom:.3rem;color:var(--accent)}
+    footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-2)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="47" fill="#000"/>
+          <circle cx="50" cy="50" r="39" fill="#fff"/>
+          <circle cx="50" cy="50" r="33" fill="#06c"/>
+          <circle cx="50" cy="50" r="15" fill="#000"/>
+          <polygon points="43,55 55,43 93,81 81,93" fill="#F0E442" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Privacy Policy</h1>
+        <p class="sub">ISHI Q — Colorblind Filter &amp; Vision Assist (browser extension) · Last updated 6 August 2026</p>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <strong>The short version</strong>
+      This extension recolors web pages entirely inside your browser. It has no server, collects no data, and sends nothing about you or the pages you visit anywhere. It is open source, so this can be verified.
+    </div>
+
+    <h2>What we collect</h2>
+    <p><strong>Nothing.</strong> There is no account, no sign-in, and no analytics or tracking. The extension does not transmit your browsing activity, the content of pages, your settings, or any personal information to us or to any third party. There is no server that receives your data because there is no server at all.</p>
+
+    <h2>What the extension stores, and where</h2>
+    <p>Your settings — vision type, severity, correction strength, the on/off state, and the list of sites you've disabled it on — are saved using the browser's own extension storage (<code>chrome.storage.sync</code>). If you are signed in to your browser, your browser may sync these settings across your own devices so your preferences follow you. This is handled by your browser vendor (e.g. Google) under their terms; it is <strong>settings only</strong> — never the pages you view or your browsing history. You can clear it at any time by removing the extension.</p>
+
+    <h2>How the color correction works</h2>
+    <p>To recolor a page, the extension reads the page's colors and applies a color-vision correction (daltonization) directly in your browser, as the page renders. This happens locally on your device. Page content is <strong>not</strong> copied, uploaded, screenshotted, or stored. The correction only changes how colors <em>appear</em> to you; it does not alter the underlying page, and screenshots or downloads keep their true colors.</p>
+
+    <h2>Permissions, and why they're needed</h2>
+    <ul>
+      <li><strong>Host access to the sites you visit</strong> (<code>http://*/*</code>, <code>https://*/*</code>) — required so the filter can recolor whatever page you're on. It is used <em>only</em> to apply the visual correction locally; page data is never read for any other purpose or sent anywhere. You can disable the filter on any specific site from the popup.</li>
+      <li><strong>Storage</strong> — to remember your settings (above).</li>
+      <li><strong>Scripting / active tab</strong> — so the correction can be applied to tabs that were already open when you install or update the extension, without needing a manual reload.</li>
+    </ul>
+
+    <h2>Data sharing and sale</h2>
+    <p>We do not sell, rent, or share your data with anyone, because we do not collect any. The extension contains no advertising and no third-party trackers.</p>
+
+    <h2>Children</h2>
+    <p>The extension is a general-purpose accessibility tool and does not knowingly collect information from anyone, including children.</p>
+
+    <h2>Not a medical device</h2>
+    <p>ISHI Q adjusts how colors look; it is an accessibility aid, not a medical or diagnostic tool. If your color vision has changed recently, please consult an eye-care professional.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the extension's data practices ever change, this page will be updated and the "last updated" date above will change accordingly.</p>
+
+    <h2>Contact</h2>
+    <p>Questions, or want to inspect exactly what the code does? The extension is open source: <a href="https://github.com/yulebesorry/ishi-cue">github.com/yulebesorry/ishi-cue</a>.</p>
+
+    <footer>
+      ISHI Q · <a href="https://ishicue.netlify.app">ishicue.netlify.app</a>
+    </footer>
+  </div>
+</body>
+</html>

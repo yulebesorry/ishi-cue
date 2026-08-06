@@ -1,4 +1,4 @@
-# ISHI Q — Vision Assist (browser extension)
+# ISHI Q — Colorblind Filter & Vision Assist (browser extension)
 
 Recolors every website for your color vision. The same daltonization engine
 as the ISHI Q app (Machado et al. 2009, linear-RGB), collapsed into a single
@@ -9,7 +9,7 @@ as the ISHI Q app (Machado et al. 2009, linear-RGB), collapsed into a single
 1. Open `chrome://extensions`
 2. Turn on **Developer mode** (top right)
 3. Click **Load unpacked** and select this `extension/` folder
-4. Pin "ISHI Q — Vision Assist" and click it to set your vision type,
+4. Pin "ISHI Q — Colorblind Filter & Vision Assist" and click it to set your vision type,
    severity, and correction strength
 
 Settings sync via `chrome.storage.sync`, apply to all tabs (and iframes)
