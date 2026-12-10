@@ -100,7 +100,7 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
   const [divider, setDivider] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Name a color: click the image to hear what a color is called. Always
+  // Name a color: click the image to see what a color is called. Always
   // reads the original pixels, never the corrected ones.
   const [nameMode, setNameMode] = useState(false);
   const [cameraOn, setCameraOn] = useState(false);
@@ -329,7 +329,7 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
               className={`flex items-center gap-2 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border transition-colors ${
                 isDarkMode ? 'border-zinc-500 text-stone-200 hover:bg-[#2A241E]' : 'border-zinc-800 text-zinc-900 hover:bg-zinc-100'
               }`}
-              title="Point your camera at something and hear its color name live"
+              title="Point your camera at something to see its color name live"
             >
               <Camera size={12} />
               Camera
@@ -342,7 +342,7 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
                   ? 'bg-zinc-900 text-white border-zinc-900'
                   : isDarkMode ? 'border-zinc-500 text-stone-200 hover:bg-[#2A241E]' : 'border-zinc-800 text-zinc-900 hover:bg-zinc-100'
               }`}
-              title="Click anywhere on the image to hear what a color is called"
+              title="Click anywhere on the image to see a color’s name"
             >
               <Pipette size={12} />
               {nameMode ? 'Naming colors · Esc to stop' : 'Name a color'}
