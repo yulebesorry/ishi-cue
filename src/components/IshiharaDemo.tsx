@@ -60,12 +60,12 @@ export const IshiharaDemo: React.FC<IshiharaDemoProps> = ({ palette, isDarkMode 
     });
   }, [dots, severity, isDarkMode]);
 
-  const strong = isDarkMode ? 'text-[#F5F1E8]' : 'text-[#1A1A1A]';
+  const strong = isDarkMode ? 'text-[#FFFCF0]' : 'text-[#1A1A1A]';
   const muted  = isDarkMode ? 'text-stone-300'  : 'text-[#2C2418]';
   const inner  = isDarkMode ? 'bg-[#1E1A15]'   : 'bg-stone-100';
 
   return (
-    <div className={`flex flex-col gap-8 p-6 border border-zinc-800 retro-shadow ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} min-h-[600px]`}>
+    <div className={`flex flex-col gap-8 p-6 border border-zinc-800 retro-shadow ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} min-h-[600px]`}>
 
       {/* Header */}
       <div className="flex items-start justify-between gap-4">

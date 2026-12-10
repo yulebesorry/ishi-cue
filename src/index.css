@@ -9,8 +9,8 @@
 
 /* Colors sampled directly from the IDEO editorial illustrations */
 :root {
-  --cream: #EDE8DC;        /* parchment paper background */
-  --cream-card: #F5F1E8;   /* slightly lighter card surface */
+  --cream: #FAF6E3;        /* soft yellow cream background */
+  --cream-card: #FFFCF0;   /* slightly lighter card surface */
   --ink: #1A1A1A;          /* near-black for text & borders */
   --ink-mid: #5C4E45;      /* warm mid-tone for secondary text (~5:1 on cream) */
   --accent: #2855A8;       /* cobalt blue — primary interactive, safe for all CVD types */
@@ -46,10 +46,10 @@
 .high-contrast .transition-all {
   transition: none !important;
 }
-.high-contrast .bg-\[\#EDE8DC\] { background-color: #ffffff !important; }
-.high-contrast .bg-\[\#F5F1E8\] { background-color: #ffffff !important; }
-.high-contrast .border-\[\#F5F1E8\] { border-color: #ffffff !important; }
-.high-contrast .ring-\[\#F5F1E8\] { --tw-ring-color: #ffffff !important; }
+.high-contrast .bg-\[\#FAF6E3\] { background-color: #ffffff !important; }
+.high-contrast .bg-\[\#FFFCF0\] { background-color: #ffffff !important; }
+.high-contrast .border-\[\#FFFCF0\] { border-color: #ffffff !important; }
+.high-contrast .ring-\[\#FFFCF0\] { --tw-ring-color: #ffffff !important; }
 .high-contrast .text-\[\#2C2418\] { color: #1b2a5e !important; }
 .high-contrast .text-\[\#4A3C34\] { color: #1b2a5e !important; }
 .high-contrast .bg-\[\#2855A8\] { background-color: #1b2a5e !important; }
@@ -64,7 +64,7 @@
 .high-contrast .bg-\[\#221E18\] { background-color: #0a0a0a !important; }
 .high-contrast .bg-\[\#1E1A15\] { background-color: #050505 !important; }
 .high-contrast .bg-\[\#2A241E\] { background-color: #141414 !important; }
-.high-contrast .text-\[\#F5F1E8\] { color: #ffffff !important; }
+.high-contrast .text-\[\#FFFCF0\] { color: #ffffff !important; }
 
 ::-webkit-scrollbar {
   width: 8px;

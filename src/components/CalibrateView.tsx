@@ -199,10 +199,10 @@ export const CalibrateView: React.FC<CalibrateViewProps> = ({ isDarkMode }) => {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const panel = isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]';
+  const panel = isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]';
   const inner = isDarkMode ? 'bg-[#1E1A15]' : 'bg-stone-100';
   const muted = isDarkMode ? 'text-stone-300' : 'text-[#2C2418]';
-  const strong = isDarkMode ? 'text-[#F5F1E8]' : 'text-[#1A1A1A]';
+  const strong = isDarkMode ? 'text-[#FFFCF0]' : 'text-[#1A1A1A]';
 
   const trial = trials[current];
 
@@ -333,7 +333,7 @@ export const CalibrateView: React.FC<CalibrateViewProps> = ({ isDarkMode }) => {
             <button
               onClick={start}
               className={`w-full py-3.5 text-xs font-black uppercase tracking-[0.2em] border border-zinc-800 transition-colors ${
-                isDarkMode ? 'bg-[#F5F1E8] text-[#1A1A1A] hover:bg-white' : 'bg-[#2855A8] text-white hover:bg-[#1e4285]'
+                isDarkMode ? 'bg-[#FFFCF0] text-[#1A1A1A] hover:bg-white' : 'bg-[#2855A8] text-white hover:bg-[#1e4285]'
               }`}
             >
               {profile ? 'Retake Screening' : 'Start Screening'}
@@ -434,7 +434,7 @@ export const CalibrateView: React.FC<CalibrateViewProps> = ({ isDarkMode }) => {
               <button
                 onClick={save}
                 className={`flex-1 py-3 text-[11px] font-black uppercase tracking-[0.15em] border border-zinc-800 transition-colors ${
-                  isDarkMode ? 'bg-[#F5F1E8] text-[#1A1A1A] hover:bg-white' : 'bg-[#2855A8] text-white hover:bg-[#1e4285]'
+                  isDarkMode ? 'bg-[#FFFCF0] text-[#1A1A1A] hover:bg-white' : 'bg-[#2855A8] text-white hover:bg-[#1e4285]'
                 }`}
               >
                 Save as My Profile

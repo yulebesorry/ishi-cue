@@ -245,11 +245,11 @@ export default function App() {
   const sidebarVisible = appMode === 'designer' || paletteControlsOpen;
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-[#1A1612] text-[#F5F1E8] dark' : 'bg-[#EDE8DC] text-[#1A1A1A]'} font-mono selection:bg-stone-200`}>
+    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-[#1A1612] text-[#FFFCF0] dark' : 'bg-[#FAF6E3] text-[#1A1A1A]'} font-mono selection:bg-stone-200`}>
       {/* Paper grain texture overlay */}
       <div className="grain-overlay fixed inset-0 pointer-events-none z-[9998]" aria-hidden="true" />
       {/* Header */}
-      <header className={`border-b border-zinc-800 ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-10`}>
+      <header className={`border-b border-zinc-800 ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-10`}>
         <div className="flex flex-col items-start gap-1.5">
           <img src="/logotype.png" alt="ISHI Q" className="h-9 sm:h-11 w-auto self-start shrink-0" />
           <p className={`text-[10px] ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'} font-black uppercase tracking-[0.2em]`}>Color tool · Accessible by design</p>
@@ -299,7 +299,7 @@ export default function App() {
                 onClick={() => switchMode('designer')}
                 className={`text-left p-3 rounded-none border transition-all flex items-start gap-2.5 ${
                   appMode === 'designer'
-                    ? (isDarkMode ? 'border-[#F5F1E8] bg-[#2A241E] ring-1 ring-[#F5F1E8]' : 'border-[#2855A8] bg-[#EEF2FF] ring-1 ring-[#2855A8]')
+                    ? (isDarkMode ? 'border-[#FFFCF0] bg-[#2A241E] ring-1 ring-[#FFFCF0]' : 'border-[#2855A8] bg-[#EEF2FF] ring-1 ring-[#2855A8]')
                     : (isDarkMode ? 'border-zinc-800 hover:border-zinc-600 bg-[#1E1A15]' : 'border-zinc-800 hover:border-zinc-600 bg-stone-100/50')
                 }`}
               >
@@ -313,7 +313,7 @@ export default function App() {
                 onClick={() => switchMode('personal')}
                 className={`text-left p-3 rounded-none border transition-all flex items-start gap-2.5 ${
                   appMode === 'personal'
-                    ? (isDarkMode ? 'border-[#F5F1E8] bg-[#2A241E] ring-1 ring-[#F5F1E8]' : 'border-[#2855A8] bg-[#EEF2FF] ring-1 ring-[#2855A8]')
+                    ? (isDarkMode ? 'border-[#FFFCF0] bg-[#2A241E] ring-1 ring-[#FFFCF0]' : 'border-[#2855A8] bg-[#EEF2FF] ring-1 ring-[#2855A8]')
                     : (isDarkMode ? 'border-zinc-800 hover:border-zinc-600 bg-[#1E1A15]' : 'border-zinc-800 hover:border-zinc-600 bg-stone-100/50')
                 }`}
               >
@@ -329,7 +329,7 @@ export default function App() {
                 they only apply in Vision Mode. Design Mode audits a palette
                 against CVD types with its own explicit tools instead. */}
             {appMode === 'personal' && (
-              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} p-3 rounded-none border border-zinc-800 retro-shadow space-y-2`}>
+              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} p-3 rounded-none border border-zinc-800 retro-shadow space-y-2`}>
                 <span className={`text-[9px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'}`}>Vision Tools</span>
                 <div className="flex flex-wrap gap-1.5">
                   {/* Vision mode picker: tell us how you see, the site adapts */}
@@ -339,7 +339,7 @@ export default function App() {
                       title="Pick your color vision type and the whole site adapts"
                       className={`flex items-center gap-1.5 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border border-zinc-800 transition-colors ${
                         profile
-                          ? (isDarkMode ? 'bg-[#2A241E] text-stone-200 hover:bg-[#F5F1E8] hover:text-[#1A1A1A]' : 'bg-[#EEF2FF] text-[#2855A8] hover:bg-[#2855A8] hover:text-white')
+                          ? (isDarkMode ? 'bg-[#2A241E] text-stone-200 hover:bg-[#FFFCF0] hover:text-[#1A1A1A]' : 'bg-[#EEF2FF] text-[#2855A8] hover:bg-[#2855A8] hover:text-white')
                           : (isDarkMode ? 'text-stone-300 hover:bg-[#2A241E]' : 'text-[#2C2418] hover:bg-zinc-900 hover:text-white')
                       }`}
                     >
@@ -356,10 +356,10 @@ export default function App() {
                           initial={{ opacity: 0, y: 6, scale: 0.98 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                          className={`absolute left-0 top-full mt-2 w-80 border border-zinc-800 retro-shadow z-50 ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'}`}
+                          className={`absolute left-0 top-full mt-2 w-80 border border-zinc-800 retro-shadow z-50 ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'}`}
                         >
                           <div className={`px-4 py-3 border-b border-zinc-800`}>
-                            <p className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? 'text-[#F5F1E8]' : 'text-[#1A1A1A]'}`}>How do you see color?</p>
+                            <p className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? 'text-[#FFFCF0]' : 'text-[#1A1A1A]'}`}>How do you see color?</p>
                             <p className={`text-[9px] mt-0.5 font-medium leading-relaxed ${isDarkMode ? 'text-stone-400' : 'text-[#4A3C34]'}`}>
                               Pick the closest match — colors, contrast, and patterns across the site adjust for you.
                             </p>
@@ -389,7 +389,7 @@ export default function App() {
                           <button
                             onClick={() => { setShowVisionMenu(false); setViewMode('calibrate'); }}
                             className={`w-full flex items-center justify-between px-4 py-3 text-[9px] font-black uppercase tracking-widest transition-colors ${
-                              isDarkMode ? 'text-stone-200 hover:bg-[#F5F1E8] hover:text-[#1A1A1A]' : 'text-[#2855A8] hover:bg-[#2855A8] hover:text-white'
+                              isDarkMode ? 'text-stone-200 hover:bg-[#FFFCF0] hover:text-[#1A1A1A]' : 'text-[#2855A8] hover:bg-[#2855A8] hover:text-white'
                             }`}
                           >
                             <span className="flex items-center gap-1.5"><ScanEye size={11} /> Not sure? Take the 1-minute screening</span>
@@ -422,7 +422,7 @@ export default function App() {
                     title={patternsEnabled ? 'Pattern overlays on — each palette color carries a unique texture' : 'Turn on pattern overlays so colors are tellable apart by texture, not just hue'}
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border border-zinc-800 transition-colors ${
                       patternsEnabled
-                        ? (isDarkMode ? 'bg-[#F5F1E8] text-[#1A1A1A]' : 'bg-zinc-900 text-white')
+                        ? (isDarkMode ? 'bg-[#FFFCF0] text-[#1A1A1A]' : 'bg-zinc-900 text-white')
                         : (isDarkMode ? 'text-stone-300 hover:bg-[#2A241E]' : 'text-[#2C2418] hover:bg-zinc-900 hover:text-white')
                     }`}
                   >
@@ -435,7 +435,7 @@ export default function App() {
                     title="High contrast — white background with navy ink (17:1) instead of cream"
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border border-zinc-800 transition-colors ${
                       isHighContrast
-                        ? (isDarkMode ? 'bg-[#F5F1E8] text-[#1A1A1A]' : 'bg-zinc-900 text-white')
+                        ? (isDarkMode ? 'bg-[#FFFCF0] text-[#1A1A1A]' : 'bg-zinc-900 text-white')
                         : (isDarkMode ? 'text-stone-300 hover:bg-[#2A241E]' : 'text-[#2C2418] hover:bg-zinc-900 hover:text-white')
                     }`}
                   >
@@ -446,7 +446,7 @@ export default function App() {
               </div>
             )}
 
-            <div className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} p-2 rounded-none border border-zinc-800 retro-shadow gap-3`}>
+            <div className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} p-2 rounded-none border border-zinc-800 retro-shadow gap-3`}>
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1 w-full">
                 {TABS[appMode].map(tab => (
                   <button
@@ -454,7 +454,7 @@ export default function App() {
                     onClick={() => setViewMode(tab.id)}
                     className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-none text-sm font-bold transition-all ${
                       viewMode === tab.id
-                        ? (isDarkMode ? 'bg-[#F5F1E8] text-[#1A1A1A]' : 'bg-[#2855A8] text-white')
+                        ? (isDarkMode ? 'bg-[#FFFCF0] text-[#1A1A1A]' : 'bg-[#2855A8] text-white')
                         : (isDarkMode ? 'text-stone-100 hover:bg-[#2A241E]' : 'text-zinc-900 hover:bg-zinc-900 hover:text-white')
                     }`}
                   >
@@ -466,7 +466,7 @@ export default function App() {
             </div>
 
             {appMode === 'designer' && (
-              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} px-4 py-2.5 rounded-none border border-zinc-800 retro-shadow flex items-center gap-3`}>
+              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} px-4 py-2.5 rounded-none border border-zinc-800 retro-shadow flex items-center gap-3`}>
                 <div
                   className="w-4 h-4 rounded-none shrink-0 border border-black/20"
                   style={{ backgroundColor: baseColor }}
@@ -487,7 +487,7 @@ export default function App() {
                 Design Mode, but only on the Palette tab and as a panel it can
                 collapse. This bar shows the current base + rule and toggles it. */}
             {appMode === 'personal' && viewMode === 'palette' && (
-              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} px-4 py-2.5 rounded-none border border-zinc-800 retro-shadow flex items-center gap-3`}>
+              <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} px-4 py-2.5 rounded-none border border-zinc-800 retro-shadow flex items-center gap-3`}>
                 <div
                   className="w-4 h-4 rounded-none shrink-0 border border-black/20"
                   style={{ backgroundColor: baseColor }}
@@ -546,7 +546,7 @@ export default function App() {
                   </div>
 
                   {/* Colorblind check strip */}
-                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} border border-zinc-800 p-4 space-y-6`}>
+                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} border border-zinc-800 p-4 space-y-6`}>
                     <p className={`text-xs font-black uppercase tracking-widest ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'}`}>Colorblind Check</p>
                     {CB_TYPES.map(type => {
                       const conflicts = paletteConflicts(palette, type);
@@ -584,7 +584,7 @@ export default function App() {
                   className="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1"
                 >
                   {/* ... Landing Page Mockup ... */}
-                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} rounded-none border border-zinc-800 retro-shadow overflow-hidden flex flex-col`}>
+                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} rounded-none border border-zinc-800 retro-shadow overflow-hidden flex flex-col`}>
                     <div className={`p-4 border-b border-zinc-800 flex items-center gap-2 ${isDarkMode ? 'bg-[#1E1A15]/80' : 'bg-stone-200/50'}`}>
                       <Monitor size={14} className="text-gray-400" />
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Landing Page Hero</span>
@@ -616,7 +616,7 @@ export default function App() {
                   </div>
 
                   {/* Mobile App Mockup */}
-                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} rounded-none border border-zinc-800 retro-shadow overflow-hidden flex flex-col`}>
+                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} rounded-none border border-zinc-800 retro-shadow overflow-hidden flex flex-col`}>
                     <div className={`p-4 border-b border-zinc-800 flex items-center gap-2 ${isDarkMode ? 'bg-[#1E1A15]/80' : 'bg-stone-200/50'}`}>
                       <Smartphone size={14} className="text-gray-400" />
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Mobile Dashboard</span>
@@ -624,11 +624,11 @@ export default function App() {
                     <div className={`p-6 space-y-6 flex-1 ${isDarkMode ? 'bg-[#1A1612]' : 'bg-stone-100'}`}>
                       <div className="flex items-center justify-between">
                         <div className={`w-10 h-10 rounded-none ${isDarkMode ? 'bg-zinc-800' : 'bg-gray-200'} border border-zinc-800`} />
-                        <div className={`w-8 h-8 rounded-none ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} shadow-none border border-zinc-800 flex items-center justify-center`}>
+                        <div className={`w-8 h-8 rounded-none ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} shadow-none border border-zinc-800 flex items-center justify-center`}>
                           <RefreshCw size={14} style={{ color: getColorByRole('Primary') }} />
                         </div>
                       </div>
-                      <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} p-6 rounded-none shadow-none space-y-4 border border-zinc-800`}>
+                      <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} p-6 rounded-none shadow-none space-y-4 border border-zinc-800`}>
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-gray-400 uppercase">Total Balance</span>
                           <CreditCard size={16} style={{ color: getColorByRole('Secondary') }} />
@@ -654,7 +654,7 @@ export default function App() {
                   </div>
 
                   {/* Card Mockup */}
-                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} rounded-none border border-zinc-800 retro-shadow overflow-hidden flex flex-col md:col-span-2`}>
+                  <div className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} rounded-none border border-zinc-800 retro-shadow overflow-hidden flex flex-col md:col-span-2`}>
                     <div className={`p-4 border-b border-zinc-800 flex items-center gap-2 ${isDarkMode ? 'bg-[#1E1A15]/80' : 'bg-stone-200/50'}`}>
                       <Layout size={14} className="text-gray-400" />
                       <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Component Preview</span>
@@ -800,9 +800,9 @@ export default function App() {
             the Palette tab only, and can be collapsed via the bar above. */}
         {sidebarVisible && (
         <aside className="lg:col-span-4 flex flex-col">
-          <section className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} p-6 rounded-none border border-zinc-800 retro-shadow space-y-6 h-full flex flex-col relative overflow-hidden`}>
+          <section className={`${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} p-6 rounded-none border border-zinc-800 retro-shadow space-y-6 h-full flex flex-col relative overflow-hidden`}>
             {/* Bauhaus dot grid decoration */}
-            <div className="absolute top-0 right-0 w-20 h-20 dot-grid-decoration pointer-events-none" style={{ color: isDarkMode ? '#F5F1E8' : '#1A1A1A', opacity: 0.08 }} aria-hidden="true" />
+            <div className="absolute top-0 right-0 w-20 h-20 dot-grid-decoration pointer-events-none" style={{ color: isDarkMode ? '#FFFCF0' : '#1A1A1A', opacity: 0.08 }} aria-hidden="true" />
             <div className="space-y-2 flex-none">
               <div className="flex items-center justify-between">
                 <label className={`text-xs font-bold uppercase tracking-widest flex items-center gap-2 ${isDarkMode ? 'text-stone-300' : 'text-[#2C2418]'}`}>
@@ -834,7 +834,7 @@ export default function App() {
                   type="text" 
                   value={baseColor.toUpperCase()}
                   onChange={(e) => setBaseColor(e.target.value)}
-                  className={`w-32 px-3 rounded-none border border-zinc-800 font-mono text-base focus:ring-2 focus:ring-[#2855A8] outline-none ${isDarkMode ? 'bg-[#1E1A15] text-[#F5F1E8]' : 'bg-[#F5F1E8] text-[#1A1A1A]'}`}
+                  className={`w-32 px-3 rounded-none border border-zinc-800 font-mono text-base focus:ring-2 focus:ring-[#2855A8] outline-none ${isDarkMode ? 'bg-[#1E1A15] text-[#FFFCF0]' : 'bg-[#FFFCF0] text-[#1A1A1A]'}`}
                 />
               </div>
             </div>
@@ -848,7 +848,7 @@ export default function App() {
                     onClick={() => setRule(r.id)}
                     className={`text-left p-3 rounded-none border transition-all flex flex-col justify-center min-h-[80px] ${
                       rule === r.id
-                        ? (isDarkMode ? 'border-[#F5F1E8] bg-[#2A241E] ring-1 ring-[#F5F1E8]' : 'border-[#2855A8] bg-[#EEF2FF] ring-1 ring-[#2855A8]')
+                        ? (isDarkMode ? 'border-[#FFFCF0] bg-[#2A241E] ring-1 ring-[#FFFCF0]' : 'border-[#2855A8] bg-[#EEF2FF] ring-1 ring-[#2855A8]')
                         : (isDarkMode ? 'border-zinc-800 hover:border-zinc-600 bg-[#1E1A15]' : 'border-zinc-800 hover:border-zinc-600 bg-stone-100/50')
                     }`}
                   >
@@ -878,7 +878,7 @@ export default function App() {
                   onClick={handleRandomize}
                   className={`text-left p-3 rounded-none border transition-all flex flex-col justify-center min-h-[80px] group ${
                     isDarkMode
-                      ? 'border-zinc-800 hover:border-[#F5F1E8] bg-[#1E1A15] hover:bg-[#2A241E]'
+                      ? 'border-zinc-800 hover:border-[#FFFCF0] bg-[#1E1A15] hover:bg-[#2A241E]'
                       : 'border-zinc-800 hover:border-[#2855A8] bg-stone-100/50 hover:bg-[#EEF2FF]'
                   }`}
                 >

@@ -156,7 +156,7 @@ export const ImageColorPicker: React.FC<ImageColorPickerProps> = ({ isDarkMode, 
   };
 
   return (
-    <div className={`flex flex-col gap-8 p-6 rounded-none border border-zinc-800 retro-shadow ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]'} min-h-[600px]`}>
+    <div className={`flex flex-col gap-8 p-6 rounded-none border border-zinc-800 retro-shadow ${isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]'} min-h-[600px]`}>
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-none ${isDarkMode ? 'bg-zinc-800 text-zinc-100' : 'bg-zinc-900 text-white'} flex items-center justify-center`}>

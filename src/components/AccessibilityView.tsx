@@ -100,9 +100,9 @@ export const AccessibilityView: React.FC<AccessibilityViewProps> = ({ palette, i
     [palette, severity]
   );
 
-  const panel = isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]';
+  const panel = isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]';
   const muted  = isDarkMode ? 'text-stone-300' : 'text-[#2C2418]';
-  const strong = isDarkMode ? 'text-[#F5F1E8]' : 'text-[#1A1A1A]';
+  const strong = isDarkMode ? 'text-[#FFFCF0]' : 'text-[#1A1A1A]';
   const inner  = isDarkMode ? 'bg-[#1E1A15]' : 'bg-stone-100';
 
   return (
@@ -145,7 +145,7 @@ export const AccessibilityView: React.FC<AccessibilityViewProps> = ({ palette, i
                   className="absolute inset-[-10px] w-[calc(100%+20px)] h-[calc(100%+20px)] cursor-pointer" />
               </div>
               <input type="text" value={textColor.toUpperCase()} onChange={e => setTextColor(e.target.value)}
-                className={`flex-1 min-w-0 px-3 rounded-none border border-zinc-800 font-mono text-base focus:ring-2 focus:ring-[#2855A8] outline-none ${isDarkMode ? 'bg-[#1E1A15] text-[#F5F1E8]' : 'bg-[#F5F1E8] text-[#1A1A1A]'}`} />
+                className={`flex-1 min-w-0 px-3 rounded-none border border-zinc-800 font-mono text-base focus:ring-2 focus:ring-[#2855A8] outline-none ${isDarkMode ? 'bg-[#1E1A15] text-[#FFFCF0]' : 'bg-[#FFFCF0] text-[#1A1A1A]'}`} />
             </div>
             <div className="flex flex-wrap gap-1 pt-1">
               {palette.map((c, i) => (
@@ -165,7 +165,7 @@ export const AccessibilityView: React.FC<AccessibilityViewProps> = ({ palette, i
                   className="absolute inset-[-10px] w-[calc(100%+20px)] h-[calc(100%+20px)] cursor-pointer" />
               </div>
               <input type="text" value={bgColor.toUpperCase()} onChange={e => setBgColor(e.target.value)}
-                className={`flex-1 min-w-0 px-3 rounded-none border border-zinc-800 font-mono text-base focus:ring-2 focus:ring-[#2855A8] outline-none ${isDarkMode ? 'bg-[#1E1A15] text-[#F5F1E8]' : 'bg-[#F5F1E8] text-[#1A1A1A]'}`} />
+                className={`flex-1 min-w-0 px-3 rounded-none border border-zinc-800 font-mono text-base focus:ring-2 focus:ring-[#2855A8] outline-none ${isDarkMode ? 'bg-[#1E1A15] text-[#FFFCF0]' : 'bg-[#FFFCF0] text-[#1A1A1A]'}`} />
             </div>
             <div className="flex flex-wrap gap-1 pt-1">
               {palette.map((c, i) => (
@@ -499,7 +499,7 @@ function shiftHue(hex: string, newHue: number): string {
 }
 
 const HueAnalysis: React.FC<HueAnalysisProps> = ({ palette, isDarkMode, onUpdate }) => {
-  const strong = isDarkMode ? 'text-[#F5F1E8]' : 'text-[#1A1A1A]';
+  const strong = isDarkMode ? 'text-[#FFFCF0]' : 'text-[#1A1A1A]';
   const muted  = isDarkMode ? 'text-stone-300' : 'text-[#2C2418]';
   const inner  = isDarkMode ? 'bg-[#1E1A15]' : 'bg-stone-100';
 

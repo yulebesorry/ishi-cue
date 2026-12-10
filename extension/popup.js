@@ -81,3 +81,23 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   } catch { /* chrome:// pages etc. */ }
   render();
 });
+
+// Name a color: hand off to the background worker (which can inject the
+// picker if this tab predates the install), then close so the page is clickable.
+$('name-color').addEventListener('click', () => {
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    const tab = tabs[0];
+    if (!tab || !/^https?:/.test(tab.url || '')) {
+      $('name-hint').textContent = 'Chrome doesn’t let extensions read colors on this page. Try a regular website.';
+      $('name-hint').classList.add('err');
+      return;
+    }
+    chrome.runtime.sendMessage({ type: 'icue-start-picker', tabId: tab.id }, (res) => {
+      if (res && res.ok) window.close();
+      else {
+        $('name-hint').textContent = 'Couldn’t start on this page. Reload it and try again.';
+        $('name-hint').classList.add('err');
+      }
+    });
+  });
+});

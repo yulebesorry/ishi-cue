@@ -1,6 +1,6 @@
 :root {
-  --cream: #F5F1E8;
-  --paper: #EDE8DC;
+  --cream: #FFFCF0;
+  --paper: #FAF6E3;
   --ink: #1A1A1A;
   --cobalt: #2855A8;
   --muted: #4A3C34;
@@ -148,8 +148,40 @@ input[type='range']::-webkit-slider-thumb {
 
 footer {
   padding: 10px 14px;
+}
+.app-link {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cobalt);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--cobalt);
+  padding-bottom: 1px;
+  margin-bottom: 6px;
+}
+.app-link:hover { color: var(--ink); border-color: var(--ink); }
+.footer-note {
   font-size: 8.5px;
   font-weight: 600;
   line-height: 1.5;
   color: var(--muted);
 }
+
+.name-btn {
+  width: 100%;
+  padding: 10px 12px;
+  font: 900 11px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+.name-btn:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.name-btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.hint { margin-top: 6px; font-size: 9px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+.hint kbd { font: inherit; font-weight: 900; }
+.hint.err { color: #8a1c1c; }

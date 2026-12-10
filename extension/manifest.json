@@ -1,11 +1,18 @@
 {
   "manifest_version": 3,
   "name": "ISHI Q — Colorblind Filter & Vision Assist",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Recolor any website for your color vision. Tuned to your type, severity & strength. 100% on-device — no data collected.",
   "homepage_url": "https://ishicue.netlify.app",
-  "permissions": ["storage", "activeTab", "scripting"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -27,10 +34,24 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "colornames.js",
+        "content.js",
+        "picker.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     }
-  ]
+  ],
+  "commands": {
+    "name-a-color": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Name a color on this page"
+    }
+  }
 }

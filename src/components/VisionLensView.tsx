@@ -10,10 +10,18 @@ import {
   Clipboard,
   Wand2,
   Info,
+  Pipette,
 } from 'lucide-react';
 import { CVDType, daltonizeImageData, simulateImageData } from '../cvd';
 import { CB_LABELS, CB_DESCRIPTIONS } from '../colorUtils';
 import { useActiveCVDProfile } from '../profile';
+import { describeColor, ColorDescription } from '../colorNaming';
+
+interface NamedPick { id: number; u: number; v: number; info: ColorDescription }
+
+const MAX_PICKS = 6;
+const LOUPE_PX = 11;   // source pixels across the loupe
+const LOUPE_SIZE = 132; // loupe size on screen
 
 interface VisionLensViewProps {
   isDarkMode: boolean;
@@ -90,6 +98,14 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
   const [divider, setDivider] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Name a color: click the image to hear what a color is called. Always
+  // reads the original pixels, never the corrected ones.
+  const [nameMode, setNameMode] = useState(false);
+  const [picks, setPicks] = useState<NamedPick[]>([]);
+  const [hover, setHover] = useState<{ x: number; y: number; u: number; v: number } | null>(null);
+  const [box, setBox] = useState({ left: 0, top: 0, width: 0, height: 0 });
+  const loupeRef = useRef<HTMLCanvasElement>(null);
+  const pickId = useRef(0);
 
   const beforeCanvasRef = useRef<HTMLCanvasElement>(null);
   const afterCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -97,10 +113,10 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
   const sourceDataRef = useRef<ImageData | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const panel = isDarkMode ? 'bg-[#221E18]' : 'bg-[#F5F1E8]';
+  const panel = isDarkMode ? 'bg-[#221E18]' : 'bg-[#FFFCF0]';
   const inner = isDarkMode ? 'bg-[#1E1A15]' : 'bg-stone-100';
   const muted = isDarkMode ? 'text-stone-300' : 'text-[#2C2418]';
-  const strong = isDarkMode ? 'text-[#F5F1E8]' : 'text-[#1A1A1A]';
+  const strong = isDarkMode ? 'text-[#FFFCF0]' : 'text-[#1A1A1A]';
 
   const loadFile = useCallback((file: File) => {
     if (!file.type.startsWith('image/')) {
@@ -148,6 +164,7 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
     ctx.drawImage(source, 0, 0, w, h);
     sourceDataRef.current = ctx.getImageData(0, 0, w, h);
     setDivider(50);
+    setPicks([]);
   }, [source]);
 
   // Re-render both panes whenever the profile or view mode changes
@@ -179,6 +196,88 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
     if (!rect) return;
     setDivider(Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100)));
   }, []);
+
+  // Where the image actually sits inside the compare box (object-contain).
+  const measure = useCallback(() => {
+    const el = compareRef.current, src = sourceDataRef.current;
+    if (!el || !src) return;
+    const r = el.getBoundingClientRect();
+    const scale = Math.min(r.width / src.width, r.height / src.height);
+    const width = src.width * scale, height = src.height * scale;
+    setBox({ left: (r.width - width) / 2, top: (r.height - height) / 2, width, height });
+  }, []);
+
+  useEffect(() => {
+    const el = compareRef.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [source, measure]);
+
+  const toImage = useCallback((clientX: number, clientY: number) => {
+    const el = compareRef.current;
+    if (!el || !box.width) return null;
+    const r = el.getBoundingClientRect();
+    const x = clientX - r.left, y = clientY - r.top;
+    const u = (x - box.left) / box.width, v = (y - box.top) / box.height;
+    if (u < 0 || u > 1 || v < 0 || v > 1) return null;
+    return { x, y, u, v };
+  }, [box]);
+
+  // Average a 3×3 patch of the original image so one noisy pixel or a
+  // sparkle fleck edge doesn't decide the name.
+  const sampleAt = useCallback((u: number, v: number) => {
+    const src = sourceDataRef.current;
+    if (!src) return null;
+    const cx = Math.min(src.width - 1, Math.floor(u * src.width));
+    const cy = Math.min(src.height - 1, Math.floor(v * src.height));
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const x = cx + dx, y = cy + dy;
+      if (x < 0 || y < 0 || x >= src.width || y >= src.height) continue;
+      const i = (y * src.width + x) * 4;
+      r += src.data[i]; g += src.data[i + 1]; b += src.data[i + 2]; n++;
+    }
+    return describeColor(r / n, g / n, b / n);
+  }, []);
+
+  // Draw the magnifier from the original pixels around the cursor.
+  useEffect(() => {
+    const c = loupeRef.current, src = sourceDataRef.current;
+    if (!c || !src || !hover) return;
+    const ctx = c.getContext('2d')!;
+    const cx = Math.floor(hover.u * src.width), cy = Math.floor(hover.v * src.height);
+    const half = Math.floor(LOUPE_PX / 2), cell = LOUPE_SIZE / LOUPE_PX;
+    for (let dy = -half; dy <= half; dy++) for (let dx = -half; dx <= half; dx++) {
+      const x = Math.min(src.width - 1, Math.max(0, cx + dx));
+      const y = Math.min(src.height - 1, Math.max(0, cy + dy));
+      const i = (y * src.width + x) * 4;
+      ctx.fillStyle = `rgb(${src.data[i]},${src.data[i + 1]},${src.data[i + 2]})`;
+      ctx.fillRect((dx + half) * cell, (dy + half) * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+    // Center cell outlined black-then-white so it shows on any color.
+    const o = half * cell;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#000'; ctx.strokeRect(o - 1, o - 1, cell + 2, cell + 2);
+    ctx.strokeStyle = '#fff'; ctx.strokeRect(o - 3, o - 3, cell + 6, cell + 6);
+  }, [hover]);
+
+  const addPick = useCallback((clientX: number, clientY: number) => {
+    const p = toImage(clientX, clientY);
+    if (!p) return;
+    const info = sampleAt(p.u, p.v);
+    if (!info) return;
+    setPicks(prev => [...prev, { id: ++pickId.current, u: p.u, v: p.v, info }].slice(-MAX_PICKS));
+  }, [toImage, sampleAt]);
+
+  useEffect(() => {
+    if (!nameMode) { setHover(null); return; }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNameMode(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [nameMode]);
 
   useEffect(() => {
     if (!isDragging) return;
@@ -222,6 +321,19 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
         </div>
         {source && (
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setNameMode(v => !v)}
+              aria-pressed={nameMode}
+              className={`flex items-center gap-2 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border transition-colors ${
+                nameMode
+                  ? 'bg-zinc-900 text-white border-zinc-900'
+                  : isDarkMode ? 'border-zinc-500 text-stone-200 hover:bg-[#2A241E]' : 'border-zinc-800 text-zinc-900 hover:bg-zinc-100'
+              }`}
+              title="Click anywhere on the image to hear what a color is called"
+            >
+              <Pipette size={12} />
+              {nameMode ? 'Naming colors · Esc to stop' : 'Name a color'}
+            </button>
             {/* Simulate toggle — this is a key part of the tool, so it reads
                 blue (not neutral) whether on or off, and turns solid blue when
                 active to signal it's doing something. */}
@@ -323,8 +435,13 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
           <div className="space-y-2">
             <div
               ref={compareRef}
-              className={`relative w-full h-[30vh] max-h-[300px] lg:h-[55vh] lg:max-h-[520px] min-h-[180px] border border-zinc-800 overflow-hidden select-none touch-none cursor-ew-resize ${isDarkMode ? 'bg-black' : 'bg-zinc-100'}`}
-              onPointerDown={e => { setIsDragging(true); updateDivider(e.clientX); }}
+              className={`relative w-full h-[30vh] max-h-[300px] lg:h-[55vh] lg:max-h-[520px] min-h-[180px] border border-zinc-800 overflow-hidden select-none touch-none ${nameMode ? 'cursor-crosshair' : 'cursor-ew-resize'} ${isDarkMode ? 'bg-black' : 'bg-zinc-100'}`}
+              onPointerDown={e => {
+                if (nameMode) { addPick(e.clientX, e.clientY); return; }
+                setIsDragging(true); updateDivider(e.clientX);
+              }}
+              onPointerMove={e => { if (nameMode) setHover(toImage(e.clientX, e.clientY)); }}
+              onPointerLeave={() => setHover(null)}
             >
               <canvas ref={beforeCanvasRef} className="block w-full h-full object-contain" />
               <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${divider}%)` }}>
@@ -336,6 +453,33 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
                   <Sliders size={12} className="text-zinc-900 rotate-90" />
                 </div>
               </div>
+              {/* Named-color pins, numbered to match the list below */}
+              {picks.map((p, i) => (
+                <span
+                  key={p.id}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-[10px] font-black bg-white text-zinc-900 border-2 border-zinc-900 pointer-events-none"
+                  style={{ left: box.left + p.u * box.width, top: box.top + p.v * box.height }}
+                >
+                  {i + 1}
+                </span>
+              ))}
+              {/* Magnifier: original pixels, so small details like a sparkle fleck can be aimed at */}
+              {nameMode && hover && (
+                <div
+                  className="absolute pointer-events-none border-2 border-zinc-900 bg-white retro-shadow"
+                  style={{
+                    left: Math.min(hover.x + 18, (compareRef.current?.clientWidth ?? 0) - LOUPE_SIZE - 8),
+                    top: Math.max(8, hover.y - LOUPE_SIZE - 18),
+                  }}
+                >
+                  <canvas ref={loupeRef} width={LOUPE_SIZE} height={LOUPE_SIZE} className="block" style={{ imageRendering: 'pixelated' }} />
+                  {(() => { const d = sampleAt(hover.u, hover.v); return d && (
+                    <div className="px-2 py-1 text-[10px] font-black text-zinc-900 border-t-2 border-zinc-900" style={{ width: LOUPE_SIZE }}>
+                      {d.name}
+                    </div>
+                  ); })()}
+                </div>
+              )}
               {/* Pane labels */}
               <span className="absolute top-2 left-2 px-2 py-1 text-[9px] font-black uppercase tracking-widest bg-black/70 text-white pointer-events-none">
                 {simulateView ? 'Original · ' + CB_LABELS[cvdType] + ' view' : 'Original'}
@@ -349,6 +493,32 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
                 ? `Both sides are simulated as someone with ${CB_LABELS[cvdType].toLowerCase()} would perceive them — left uncorrected, right recolored. Drag the divider to compare.`
                 : `Drag the divider to compare. Left is untouched; right is recolored for ${CB_LABELS[cvdType].toLowerCase()}.`}
             </p>
+            {(nameMode || picks.length > 0) && (
+              <div className={`p-3 border border-zinc-800 ${inner}`} aria-live="polite">
+                <div className="flex items-center justify-between mb-2">
+                  <span className={`text-[10px] font-black uppercase tracking-widest ${strong}`}>Named colors</span>
+                  {picks.length > 0 && (
+                    <button onClick={() => setPicks([])} className={`text-[9px] font-black uppercase tracking-widest underline ${muted}`}>Clear</button>
+                  )}
+                </div>
+                {picks.length === 0 ? (
+                  <p className={`text-[11px] font-medium ${muted}`}>Click anywhere on the image. You’ll get the color’s name from the original image, whichever side you click.</p>
+                ) : (
+                  <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {picks.map((p, i) => (
+                      <li key={p.id} className="flex items-center gap-3">
+                        <span className={`w-5 text-[10px] font-black ${strong}`}>{i + 1}</span>
+                        <span className="w-9 h-9 shrink-0 border border-zinc-800" style={{ background: p.info.hex }} />
+                        <span className="min-w-0">
+                          <span className={`block text-sm font-black leading-tight ${strong}`}>{p.info.name}</span>
+                          <span className={`block text-[11px] font-medium ${muted}`}>{p.info.family} · <span className="font-mono">{p.info.hex}</span></span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            )}
           </div>
         )}
 
