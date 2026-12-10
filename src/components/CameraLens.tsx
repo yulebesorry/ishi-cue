@@ -31,7 +31,9 @@ export const CameraLens: React.FC<CameraLensProps> = ({ isDarkMode, cvdType, sev
   const boxRef = useRef<HTMLDivElement>(null);
   const sampleCanvas = useRef<HTMLCanvasElement | null>(null);
   const [status, setStatus] = useState<'starting' | 'live' | 'error'>('starting');
+  const [errorTitle, setErrorTitle] = useState('');
   const [errorText, setErrorText] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [corrected, setCorrected] = useState(false);
   const [point, setPoint] = useState({ u: 0.5, v: 0.5 });
   const [info, setInfo] = useState<ColorDescription | null>(null);
@@ -47,7 +49,8 @@ export const CameraLens: React.FC<CameraLensProps> = ({ isDarkMode, cvdType, sev
     (async () => {
       if (!navigator.mediaDevices?.getUserMedia) {
         setStatus('error');
-        setErrorText('This browser can’t open a camera here. Try Chrome or Safari over https.');
+        setErrorTitle('Camera not available here');
+        setErrorText('Open this page in Chrome or Safari.');
         return;
       }
       try {
@@ -63,15 +66,20 @@ export const CameraLens: React.FC<CameraLensProps> = ({ isDarkMode, cvdType, sev
       } catch (e) {
         const name = (e as DOMException)?.name;
         setStatus('error');
-        setErrorText(
-          name === 'NotAllowedError' ? 'Camera access was turned down. You can allow it in your browser’s site settings.'
-          : name === 'NotFoundError' ? 'No camera was found on this device.'
-          : 'The camera couldn’t start. Close other apps using it and try again.'
-        );
+        if (name === 'NotAllowedError') {
+          setErrorTitle('Camera is blocked');
+          setErrorText('Allow camera access for this site in your browser, then try again.');
+        } else if (name === 'NotFoundError') {
+          setErrorTitle('No camera found');
+          setErrorText('This device doesn’t have a camera ISHI Q can use.');
+        } else {
+          setErrorTitle('Camera didn’t start');
+          setErrorText('Close any other app using the camera, then try again.');
+        }
       }
     })();
     return () => { cancelled = true; stream?.getTracks().forEach(t => t.stop()); };
-  }, []);
+  }, [attempt]);
 
   // Where the video actually sits inside its box (object-contain).
   const measure = useCallback(() => {
@@ -165,7 +173,14 @@ export const CameraLens: React.FC<CameraLensProps> = ({ isDarkMode, cvdType, sev
         {status === 'error' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
             <Camera size={26} className="text-white" />
-            <p className="text-sm font-bold text-white max-w-sm">{errorText}</p>
+            <p className="text-base font-black text-white">{errorTitle}</p>
+            <p className="text-sm font-medium text-white/90 max-w-xs">{errorText}</p>
+            <button
+              onClick={() => { setStatus('starting'); setAttempt(a => a + 1); }}
+              className="mt-1 px-4 py-2 text-[10px] font-black uppercase tracking-widest bg-white text-zinc-900 border-2 border-white hover:bg-zinc-200"
+            >
+              Try again
+            </button>
           </div>
         )}
 
