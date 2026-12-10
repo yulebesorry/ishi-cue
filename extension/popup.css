@@ -185,3 +185,16 @@ footer {
 .hint { margin-top: 6px; font-size: 9px; font-weight: 600; line-height: 1.5; color: var(--muted); }
 .hint kbd { font: inherit; font-weight: 900; }
 .hint.err { color: #8a1c1c; }
+
+.from-app { background: var(--cream); border-bottom: 2px solid var(--ink); }
+.from-app[hidden] { display: none; }
+.from-app-text { font-size: 11px; font-weight: 700; line-height: 1.45; margin-top: 4px; }
+.from-app-text small { display: block; font-size: 9px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.use-btn {
+  margin-top: 8px; width: 100%; padding: 8px 10px;
+  font: 900 10px ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--cobalt); color: #fff; border: 2px solid var(--cobalt); cursor: pointer;
+}
+.use-btn:hover { background: var(--ink); border-color: var(--ink); }
+.use-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.use-btn[hidden] { display: none; }

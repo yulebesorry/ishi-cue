@@ -18,6 +18,13 @@ const STORAGE_KEY = 'ishi-cue.visionProfile';
 const PATTERNS_KEY = 'ishi-cue.patterns'; // 'on' | 'off'; absent = auto
 const ASSIST_KEY = 'ishi-cue.assist';     // 'on' | 'off'; absent = auto
 
+// Tells the ISHI Q Chrome extension (if installed) that the saved profile
+// changed, so its popup can offer the new Calibrate result. The extension
+// rereads localStorage itself; nothing is sent anywhere.
+function announceProfileChange() {
+  try { window.dispatchEvent(new Event('ishiq:profile')); } catch { /* SSR / old browsers */ }
+}
+
 function load(): VisionProfile | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -77,11 +84,13 @@ export const VisionProfileProvider: React.FC<{ children: React.ReactNode }> = ({
       localStorage.removeItem(PATTERNS_KEY);
       localStorage.removeItem(ASSIST_KEY);
     } catch { /* private mode */ }
+    announceProfileChange();
   }, []);
 
   const clearProfile = useCallback(() => {
     setProfileState(null);
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* private mode */ }
+    announceProfileChange();
   }, []);
 
   const setPatternsEnabled = useCallback((on: boolean) => {

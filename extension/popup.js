@@ -16,7 +16,59 @@ function save() {
   chrome.storage.sync.set(settings);
 }
 
+const TYPE_NAMES = {
+  protanopia: 'Protanopia', deuteranopia: 'Deuteranopia',
+  tritanopia: 'Tritanopia', achromatopsia: 'Achromatopsia',
+};
+let appProfile = null;
+
+// Show the profile saved by Calibrate in the ISHI Q web app, and offer it
+// when it differs from the extension's settings. Never applied silently.
+function renderAppProfile() {
+  const box = $('from-app');
+  if (!appProfile) { box.hidden = true; return; }
+  box.hidden = false;
+  const text = $('from-app-text');
+  const use = $('use-profile');
+  const when = appProfile.calibratedAt
+    ? new Date(appProfile.calibratedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+    : null;
+  text.textContent = '';
+  if (appProfile.type === 'none') {
+    text.append('Your screening found no color vision difference.');
+    use.hidden = true;
+  } else {
+    const pct = Math.round(appProfile.severity * 100);
+    const matches = settings.type === appProfile.type && Math.abs(settings.severity - appProfile.severity) < 0.01;
+    text.append(`${TYPE_NAMES[appProfile.type]} · ${pct}% severity`);
+    const small = document.createElement('small');
+    small.textContent = matches ? '✓ The extension is using this profile.' : 'The extension is set differently.';
+    text.append(small);
+    use.hidden = matches;
+  }
+  if (when) {
+    const s = document.createElement('small');
+    s.textContent = 'Saved ' + when + (appProfile.confidence === 'low' ? ' · picked by hand or a quick screening' : '');
+    text.append(s);
+  }
+}
+
+$('use-profile').addEventListener('click', () => {
+  if (!appProfile || appProfile.type === 'none') return;
+  settings.type = appProfile.type;
+  settings.severity = appProfile.severity;
+  settings.enabled = true;
+  save();
+  render();
+});
+
+chrome.storage.local.get('appProfile', (r) => { appProfile = r.appProfile || null; render(); });
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.appProfile) { appProfile = changes.appProfile.newValue || null; render(); }
+});
+
 function render() {
+  renderAppProfile();
   $('enabled').checked = settings.enabled;
   $('switch-state').textContent = settings.enabled ? 'On' : 'Off';
   document.querySelectorAll('#types button').forEach((b) => {
