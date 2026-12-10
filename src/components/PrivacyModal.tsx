@@ -23,8 +23,8 @@ const POINTS: { title: string; body: ReactNode }[] = [
     body: 'Ishi Q is a static web app. There is no account, no sign-in, and no server that receives what you do here. The color math runs on your own device.',
   },
   {
-    title: 'Your images never leave your device',
-    body: 'In Vision Lens, the picture you drop, paste, or open is recolored right in the browser. It is never uploaded anywhere, and anything you download keeps its true colors.',
+    title: 'Your images and camera never leave your device',
+    body: 'In Vision Lens, the picture you drop, paste, or open, and the live camera view, are recolored and named right in the browser. Nothing is uploaded or recorded, and anything you download keeps its true colors.',
   },
   {
     title: 'What is saved, and where',

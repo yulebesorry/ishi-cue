@@ -11,11 +11,13 @@ import {
   Wand2,
   Info,
   Pipette,
+  Camera,
 } from 'lucide-react';
 import { CVDType, daltonizeImageData, simulateImageData } from '../cvd';
 import { CB_LABELS, CB_DESCRIPTIONS } from '../colorUtils';
 import { useActiveCVDProfile } from '../profile';
 import { describeColor, ColorDescription } from '../colorNaming';
+import { CameraLens } from './CameraLens';
 
 interface NamedPick { id: number; u: number; v: number; info: ColorDescription }
 
@@ -101,6 +103,7 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
   // Name a color: click the image to hear what a color is called. Always
   // reads the original pixels, never the corrected ones.
   const [nameMode, setNameMode] = useState(false);
+  const [cameraOn, setCameraOn] = useState(false);
   const [picks, setPicks] = useState<NamedPick[]>([]);
   const [hover, setHover] = useState<{ x: number; y: number; u: number; v: number } | null>(null);
   const [box, setBox] = useState({ left: 0, top: 0, width: 0, height: 0 });
@@ -319,8 +322,18 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
             <p className={`text-[10px] font-medium ${muted}`}>Recolor any image so the differences you can't see become ones you can.</p>
           </div>
         </div>
-        {source && (
-          <div className="flex items-center gap-2">
+        {source && !cameraOn && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => { setCameraOn(true); setNameMode(false); }}
+              className={`flex items-center gap-2 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border transition-colors ${
+                isDarkMode ? 'border-zinc-500 text-stone-200 hover:bg-[#2A241E]' : 'border-zinc-800 text-zinc-900 hover:bg-zinc-100'
+              }`}
+              title="Point your camera at something and hear its color name live"
+            >
+              <Camera size={12} />
+              Camera
+            </button>
             <button
               onClick={() => setNameMode(v => !v)}
               aria-pressed={nameMode}
@@ -391,7 +404,21 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
           are visible at once instead of stacking the controls below a tall
           image, which forced scrolling back and forth between them. */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4 items-start">
-        {!source ? (
+        {cameraOn ? (
+          <CameraLens
+            isDarkMode={isDarkMode}
+            cvdType={cvdType}
+            severity={severity}
+            strength={strength}
+            onFreeze={frame => {
+              setSource(frame);
+              setSourceName('camera-frame');
+              setCameraOn(false);
+              setNameMode(true);
+            }}
+            onClose={() => setCameraOn(false)}
+          />
+        ) : !source ? (
           <div
             onDragOver={e => e.preventDefault()}
             onDrop={e => {
@@ -426,6 +453,15 @@ export const VisionLensView: React.FC<VisionLensViewProps> = ({ isDarkMode }) =>
               >
                 <Wand2 size={12} />
                 Try Test Chart
+              </button>
+              <button
+                onClick={() => setCameraOn(true)}
+                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-widest border border-zinc-800 transition-colors ${
+                  isDarkMode ? 'text-stone-300 hover:bg-[#2A241E]' : 'text-[#2C2418] hover:bg-zinc-900 hover:text-white'
+                }`}
+              >
+                <Camera size={12} />
+                Use Camera
               </button>
             </div>
             <input ref={fileInputRef} type="file" accept="image/*" className="hidden"
